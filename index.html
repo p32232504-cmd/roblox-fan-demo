@@ -3,85 +3,83 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roblox Fan World</title>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;min-height:100vh;
- font-family:Arial,sans-serif;color:white;
  background:linear-gradient(135deg,#10152d,#263c70);
+ color:white;font-family:Arial;
  display:flex;align-items:center;justify-content:center;
- overflow:hidden;padding:20px;
+ padding:20px;overflow:hidden;
 }
-.snow{position:fixed;top:-20px;color:white;
- animation:fall linear infinite;pointer-events:none}
-@keyframes fall{to{transform:translateY(110vh)}}
 .card{
  width:100%;max-width:390px;
- background:#111b35eF;padding:32px 25px;
- border-radius:22px;text-align:center;
- border:1px solid #526caa;
- box-shadow:0 15px 50px #0008;
- position:relative;z-index:2;
- animation:appear .8s ease;
+ background:#111b35;padding:30px 24px;
+ border:1px solid #526caa;border-radius:22px;
+ text-align:center;box-shadow:0 15px 50px #0008;
 }
-@keyframes appear{
- from{opacity:0;transform:translateY(30px)}
- to{opacity:1;transform:translateY(0)}
-}
-.logo{font-size:48px}
-h1{font-size:29px;margin:10px 0;color:#fff}
+.logo{font-size:50px}
+h1{font-size:27px}
 p{color:#b9c9e8}
 input{
  width:100%;padding:15px;margin:9px 0;
  border-radius:10px;border:1px solid #50658e;
  background:#202e4c;color:white;font-size:16px;
- outline:none;
 }
-input:focus{border-color:#36d9ff}
 button{
  width:100%;padding:15px;margin-top:15px;
  border:0;border-radius:10px;
- background:linear-gradient(90deg,#00bfff,#526bff);
- color:white;font-weight:bold;font-size:17px;
- cursor:pointer;
+ background:#168cff;color:white;
+ font-weight:bold;font-size:17px;
 }
-button:hover{filter:brightness(1.15)}
-#message{min-height:25px;color:#62eaff}
-small{color:#aab8d3}
+.snow{
+ position:fixed;top:-20px;color:white;
+ pointer-events:none;animation:fall linear infinite
+}
+@keyframes fall{to{transform:translateY(110vh)}}
 </style>
 </head>
 <body>
-<div class="card">
+<div class="card" id="app">
  <div class="logo">🎮</div>
  <h1>ROBLOX FAN WORLD</h1>
  <p>Welcome to your adventure!</p>
-
  <input id="username" placeholder="Enter username">
  <input id="password" type="password" placeholder="Demo password">
-
  <button onclick="play()">PLAY NOW 🚀</button>
- <p id="message"></p>
- <small>Unofficial fan-made demo website</small>
+ <p>Unofficial fan-made demo</p>
 </div>
 
 <script>
 function play(){
- const name=document.getElementById('username').value.trim();
- const pass=document.getElementById('password').value;
- const msg=document.getElementById('message');
+ document.body.style.background="#fff";
+ document.body.style.color="#333";
+ document.body.style.display="block";
+ document.body.style.padding="0";
+ document.body.style.overflow="auto";
 
- if(!name || !pass){
-  msg.textContent="Please fill in both demo fields!";
-  return;
- }
- msg.textContent="Welcome, "+name+"! 🎮";
+ document.body.innerHTML=`
+ <div style="
+ min-height:100vh;display:flex;
+ align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ padding:25px;font-family:Arial;color:#333">
+ <div style="font-size:65px">🌐</div>
+ <h2>Internet bilan muammo</h2>
+ <p style="color:#555">Internet aloqasi mavjud emas.</p>
+ <button onclick="location.reload()"
+ style="width:auto;padding:13px 28px;
+ background:#4285f4;color:white;border:0;
+ border-radius:8px;font-size:16px">
+ Qayta urinish
+ </button>
+ </div>`;
 }
 for(let i=0;i<35;i++){
- const s=document.createElement('div');
- s.className='snow';
- s.textContent='❄';
+ let s=document.createElement('div');
+ s.className='snow';s.textContent='❄';
  s.style.left=Math.random()*100+'vw';
  s.style.animationDuration=(4+Math.random()*7)+'s';
  s.style.fontSize=(10+Math.random()*16)+'px';
@@ -90,4 +88,5 @@ for(let i=0;i<35;i++){
 </script>
 </body>
 </html>
+
 
