@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -7,56 +8,86 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#10152e,#242b55);
- color:white;text-align:center;
+ margin:0;min-height:100vh;
+ font-family:Arial,sans-serif;color:white;
+ background:linear-gradient(135deg,#10152d,#263c70);
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;padding:20px;
 }
-header{padding:25px;background:#151a35}
-h1{font-size:38px;color:#00e5ff}
-main{padding:55px 20px}
-.card{
- max-width:500px;margin:auto;padding:30px;
- background:#ffffff15;border:1px solid #ffffff30;
- border-radius:20px;
-}
-button{
- padding:15px 30px;border:0;border-radius:12px;
- background:#00d9ff;color:#10152e;
- font-weight:bold;font-size:17px;
-}
-button:active{transform:scale(.96)}
-footer{padding:30px;color:#bbb}
-.snow{position:fixed;top:-10px;color:white;
- pointer-events:none;animation:fall linear infinite}
+.snow{position:fixed;top:-20px;color:white;
+ animation:fall linear infinite;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh)}}
+.card{
+ width:100%;max-width:390px;
+ background:#111b35eF;padding:32px 25px;
+ border-radius:22px;text-align:center;
+ border:1px solid #526caa;
+ box-shadow:0 15px 50px #0008;
+ position:relative;z-index:2;
+ animation:appear .8s ease;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(30px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.logo{font-size:48px}
+h1{font-size:29px;margin:10px 0;color:#fff}
+p{color:#b9c9e8}
+input{
+ width:100%;padding:15px;margin:9px 0;
+ border-radius:10px;border:1px solid #50658e;
+ background:#202e4c;color:white;font-size:16px;
+ outline:none;
+}
+input:focus{border-color:#36d9ff}
+button{
+ width:100%;padding:15px;margin-top:15px;
+ border:0;border-radius:10px;
+ background:linear-gradient(90deg,#00bfff,#526bff);
+ color:white;font-weight:bold;font-size:17px;
+ cursor:pointer;
+}
+button:hover{filter:brightness(1.15)}
+#message{min-height:25px;color:#62eaff}
+small{color:#aab8d3}
 </style>
 </head>
 <body>
-<header>
-<h1>🎮 ROBLOX FAN WORLD</h1>
-<p>Welcome to my world!</p>
-</header>
-<main>
 <div class="card">
-<h2>🚀 Roblox Adventure</h2>
-<p>Explore a new world and have fun!</p>
-<button onclick="alert('Welcome to Roblox Fan World!')">
-PLAY NOW
-</button>
+ <div class="logo">🎮</div>
+ <h1>ROBLOX FAN WORLD</h1>
+ <p>Welcome to your adventure!</p>
+
+ <input id="username" placeholder="Enter username">
+ <input id="password" type="password" placeholder="Demo password">
+
+ <button onclick="play()">PLAY NOW 🚀</button>
+ <p id="message"></p>
+ <small>Unofficial fan-made demo website</small>
 </div>
-</main>
-<footer>Made with ❤️ | Fan Website</footer>
+
 <script>
+function play(){
+ const name=document.getElementById('username').value.trim();
+ const pass=document.getElementById('password').value;
+ const msg=document.getElementById('message');
+
+ if(!name || !pass){
+  msg.textContent="Please fill in both demo fields!";
+  return;
+ }
+ msg.textContent="Welcome, "+name+"! 🎮";
+}
 for(let i=0;i<35;i++){
- let s=document.createElement('div');
+ const s=document.createElement('div');
  s.className='snow';
  s.textContent='❄';
  s.style.left=Math.random()*100+'vw';
  s.style.animationDuration=(4+Math.random()*7)+'s';
- s.style.fontSize=(10+Math.random()*15)+'px';
+ s.style.fontSize=(10+Math.random()*16)+'px';
  document.body.appendChild(s);
 }
 </script>
 </body>
 </html>
+
